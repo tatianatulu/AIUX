@@ -1,0 +1,74 @@
+# Deploy static site to GitHub Pages (project site: /int-ui-prototypes/).
+# Repo settings → Pages → Build and deployment: Source = GitHub Actions.
+#
+# Both repos are checked out as siblings so vite.config.js alias
+# (../int-ui-kit-for-web/src/lib) resolves correctly in CI:
+#
+#   $GITHUB_WORKSPACE/
+#   ├── int-ui-prototypes/   ← this repo
+#   └── int-ui-kit-for-web/  ← kit source (second checkout)
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout int-ui-prototypes
+        uses: actions/checkout@v4
+        with:
+          path: int-ui-prototypes
+
+      - name: Checkout int-ui-kit-for-web (kit source)
+        uses: actions/checkout@v4
+        with:
+          repository: JetBrains/int-ui-kit-for-web
+          path: int-ui-kit-for-web
+          token: ${{ secrets.GH_PAT || github.token }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+          cache-dependency-path: int-ui-prototypes/package-lock.json
+
+      - name: Install and build
+        working-directory: int-ui-prototypes
+        shell: bash
+        run: |
+          npm ci
+          repo_name="${GITHUB_REPOSITORY#*/}"
+          if [[ "$repo_name" == "${GITHUB_REPOSITORY_OWNER}.github.io" ]]; then
+            export VITE_DEPLOY_BASE="/"
+          else
+            export VITE_DEPLOY_BASE="/${repo_name}/"
+          fi
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: int-ui-prototypes/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,945 @@
+/* ────────────────────────────────────────────
+   Agent Toolbar Button — icon + label
+   Separate from chevron (no split button
+   in production yet).
+   ──────────────────────────────────────────── */
+
+.agent-toolbar-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 5px 8px;
+  background: none;
+  border: none;
+  color: var(--text-default);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.agent-toolbar-btn::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 3px;
+  background: transparent;
+}
+
+.agent-toolbar-btn:hover::before {
+  background: var(--toolbar-bg-hovered, rgba(255, 255, 255, 0.09));
+}
+
+.agent-toolbar-btn:active::before {
+  background: var(--toolbar-bg-pressed, rgba(255, 255, 255, 0.13));
+}
+
+.agent-toolbar-btn.disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.agent-toolbar-btn-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.agent-toolbar-btn-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+.agent-toolbar-btn-label {
+  position: relative;
+}
+
+
+/* ────────────────────────────────────────────
+   Agent Button Pair — toolbar btn + chevron
+   ──────────────────────────────────────────── */
+
+.agent-btn-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  height: 26px;
+}
+
+
+
+/* ────────────────────────────────────────────
+   Native Popup overrides — inline rendering
+   ──────────────────────────────────────────── */
+
+.popup-showcase-preview .popup,
+.edge-case-card .popup,
+.showcase-preview-tall .popup,
+.approach-card .popup,
+.installation-state-card .popup {
+  position: static;
+}
+
+.agent-btn-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.agent-btn-wrap .popup {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+}
+
+/* ────────────────────────────────────────────
+   Install Junie promo row — order: primary | by JetBrains | New badge
+   (PopupCell hint slot renders before trailing content would; badge must be last.)
+   ──────────────────────────────────────────── */
+
+.popup-cell-promo-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.popup-cell-promo-install-primary {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+
+
+/* ────────────────────────────────────────────
+   IDE Context — MainWindow wrapper (static)
+   ──────────────────────────────────────────── */
+
+.ide-context-wrap {
+  margin-bottom: 8px;
+  pointer-events: none;
+  overflow: hidden;
+  height: 700px;
+}
+
+.ide-context-wrap .main-window,
+.ide-context-wrap .ide-window {
+  width: 100%;
+}
+
+/* ────────────────────────────────────────────
+   Playground — MainWindow with interactive terminal
+   ──────────────────────────────────────────── */
+
+.playground-main-window-wrap {
+  position: relative;
+  height: 800px;
+  max-width: 1200px;
+  overflow: hidden;
+}
+
+.playground-main-window-wrap .main-window {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.playground-main-window-wrap .main-window .main-window-tool-window-bottom {
+  visibility: hidden;
+}
+
+.playground-terminal-overlay {
+  position: absolute;
+  bottom: 29px;
+  left: 40px;
+  right: 40px;
+  z-index: 10;
+  overflow: visible;
+}
+
+.playground-terminal-overlay .terminal-window-wrapper {
+  border-radius: 0;
+}
+
+
+
+/* ────────────────────────────────────────────
+   Demo overlay popup — appears as a real
+   dropdown over the terminal in DemoPlayer
+   ──────────────────────────────────────────── */
+
+.demo-terminal-wrap {
+  position: relative;
+}
+
+.demo-overlay-popup {
+  position: absolute;
+  top: 32px;
+  z-index: 100;
+}
+
+.demo-overlay-popup .popup {
+  position: static;
+}
+
+.demo-overlay-popup-right {
+  right: 60px;
+}
+
+.demo-overlay-popup-more {
+  right: 28px;
+}
+
+/* ────────────────────────────────────────────
+   Floating Popup — anchored to terminal header
+   ──────────────────────────────────────────── */
+
+.floating-popup {
+  position: absolute;
+  top: 32px;
+  z-index: 100;
+}
+
+.floating-popup .popup {
+  position: static;
+}
+
+.floating-popup-right {
+  right: 0;
+}
+
+.floating-popup-left {
+  left: 28px;
+}
+
+/* ────────────────────────────────────────────
+   Playground — interactive prototype
+   ──────────────────────────────────────────── */
+
+.playground-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.playground-state-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.playground-state-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text-secondary, #8C8E94);
+  white-space: nowrap;
+}
+
+.playground-state-select {
+  height: 28px;
+  padding: 0 28px 0 10px;
+  background: var(--bg-secondary, #2B2D30);
+  border: 1px solid var(--border-primary, #43454A);
+  border-radius: 6px;
+  color: var(--text-default, #DFE1E5);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238C8E94' d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+.playground-state-select:hover {
+  border-color: var(--border-hover, #5B5F69);
+}
+
+.playground-state-select:focus {
+  border-color: var(--focus-ring, #2F65CF);
+  box-shadow: 0 0 0 2px rgba(47, 101, 207, 0.2);
+}
+
+.playground-terminal-wrap {
+  position: relative;
+}
+
+
+
+
+/* ────────────────────────────────────────────
+   Decided Approach — approach cards
+   ──────────────────────────────────────────── */
+
+.approach-section {
+  margin-top: 28px;
+}
+
+.approach-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+
+.approach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.approach-card-arrow {
+  flex: 0 0 auto;
+  min-width: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--text-secondary, #8C8E94);
+  padding-top: 24px;
+}
+
+.approach-card-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #8C8E94);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ────────────────────────────────────────────
+   Installation States
+   ──────────────────────────────────────────── */
+
+.installation-states {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.installation-state-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.installation-state-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-default);
+}
+
+.installation-state-desc {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary, #8C8E94);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ────────────────────────────────────────────
+   Handoff page section divider
+   ──────────────────────────────────────────── */
+
+.handoff-section-divider {
+  height: 1px;
+  background: var(--border-default, #3c3f41);
+  margin: 40px 0;
+}
+
+.handoff-tooltips-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  margin: 16px 0 20px;
+  padding: 28px 24px 36px;
+  background: var(--transparent-white-10);
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 10px;
+  max-width: 520px;
+}
+
+.handoff-tooltip-row {
+  display: flex;
+  align-items: flex-end;
+  min-height: 40px;
+}
+
+/*
+ * Handoff — Tooltips: fake hover on the trigger that owns the pinned tooltip only.
+ * Row 1: whole AI Agents dropdown. Row 2: chevron only. Row 3: main agent button only.
+ * ToolbarDropdown only paints its state layer when React hover is true — use ::before.
+ */
+.handoff-tooltip-row--hover-dropdown button.toolbar-dropdown.toolbar-dropdown-theme-dark::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 3px;
+  background: var(--icon-button-hover-bg);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.handoff-tooltip-row--hover-dropdown button.toolbar-dropdown.toolbar-dropdown-theme-dark:active::before {
+  background: var(--icon-button-pressed-bg);
+}
+
+.handoff-tooltip-row--hover-chevron-only .toolbar-icon-button::before {
+  background: var(--icon-button-hover-bg);
+}
+
+.handoff-tooltip-row--hover-chevron-only .toolbar-icon-button {
+  color: var(--text-default);
+}
+
+.handoff-tooltip-row--hover-chevron-only .toolbar-icon-button:active::before {
+  background: var(--icon-button-pressed-bg);
+}
+
+.handoff-tooltip-row--hover-main-only .agent-toolbar-btn::before {
+  background: var(--toolbar-bg-hovered, rgba(255, 255, 255, 0.09));
+}
+
+.handoff-tooltip-row--hover-main-only .agent-toolbar-btn:active::before {
+  background: var(--toolbar-bg-pressed, rgba(255, 255, 255, 0.13));
+}
+
+.handoff-tooltips-list {
+  margin: 0 0 8px;
+  padding-left: 1.25rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--text-secondary, #8C8E94);
+}
+
+.handoff-tooltips-list code {
+  font-size: 12px;
+}
+
+/* ────────────────────────────────────────────
+   Headings
+   ──────────────────────────────────────────── */
+
+.subsection-heading {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-default);
+  margin: 0 0 12px;
+}
+
+/* ────────────────────────────────────────────
+   Popup Showcase
+   ──────────────────────────────────────────── */
+
+.popup-showcase-preview {
+  padding: 20px 24px;
+  background: var(--transparent-white-10);
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* ────────────────────────────────────────────
+   Component States — static showcase
+   ──────────────────────────────────────────── */
+
+.states-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 700px;
+}
+
+.showcase-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.showcase-item-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.showcase-item-number {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--feedback-brand-bg);
+  color: var(--text-link);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.showcase-item-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-default);
+  margin: 0 0 2px;
+  line-height: 1.4;
+}
+
+.showcase-item-description {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary, #8C8E94);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.showcase-preview {
+  padding: 20px 24px;
+  background: var(--transparent-white-10);
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.showcase-preview-row {
+  gap: 32px;
+}
+
+.showcase-preview-tall {
+  padding-bottom: 180px;
+}
+
+.showcase-preview-empty {
+  justify-content: center;
+  min-height: 46px;
+}
+
+.showcase-empty-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary, #8C8E94);
+  opacity: 0.5;
+  font-style: italic;
+}
+
+.showcase-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.showcase-sub-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  color: var(--text-secondary, #8C8E94);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ────────────────────────────────────────────
+   Edge Cases
+   ──────────────────────────────────────────── */
+
+.edge-cases {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 800px;
+}
+
+.edge-case-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.edge-case-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-default);
+  margin: 0;
+}
+
+.edge-case-desc {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--text-secondary, #8C8E94);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.edge-case-row {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.edge-case-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.edge-case-card-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary, #8C8E94);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ────────────────────────────────────────────
+   Vision: Side Toolbar — vertical icon bar
+   ──────────────────────────────────────────── */
+
+.side-toolbar-concept {
+  display: flex;
+  gap: 0;
+  max-width: 900px;
+}
+
+.side-toolbar-terminal {
+  flex: 1;
+  min-width: 0;
+}
+
+
+/* ────────────────────────────────────────────
+   Vision: Vertical AI Terminal
+   ──────────────────────────────────────────── */
+
+.vertical-terminal-concept {
+  max-width: 440px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--tool-window-border, #2B2D30);
+}
+
+.vertical-terminal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--tool-window-header-bg, #1E1F22);
+  border-bottom: 1px solid var(--tool-window-border, #2B2D30);
+}
+
+.vertical-terminal-header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vertical-terminal-header-icon {
+  display: flex;
+  align-items: center;
+}
+
+.vertical-terminal-header-icon img {
+  width: 16px;
+  height: 16px;
+}
+
+/* ────────────────────────────────────────────
+   Vision: Shared notes callout
+   ──────────────────────────────────────────── */
+
+.vision-notes {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: var(--transparent-white-10);
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 10px;
+  max-width: 700px;
+}
+
+.vision-notes-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-default);
+  margin: 0 0 8px;
+}
+
+.vision-notes-list {
+  margin: 0;
+  padding: 0 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vision-notes-list li {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary, #8C8E94);
+  line-height: 1.5;
+}
+
+/* ────────────────────────────────────────────
+   v1 Archive page layout
+   ──────────────────────────────────────────── */
+
+/* Axis summary cards */
+.v1-axis-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.v1-axis-card {
+  flex: 1;
+  min-width: 220px;
+  background: var(--transparent-white-5, rgba(255,255,255,0.04));
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.v1-axis-label {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary, #8C8E94);
+  display: block;
+  margin-bottom: 8px;
+}
+
+.v1-axis-options {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v1-axis-option {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-default, #DFE1E5);
+  background: var(--transparent-white-10, rgba(255,255,255,0.08));
+  border-radius: 4px;
+  padding: 3px 8px;
+}
+
+.v1-axis-separator {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  color: var(--text-disabled, #5C5E61);
+}
+
+/* Group headings */
+.v1-group-heading {
+  margin-bottom: 20px;
+}
+
+.v1-group-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-default, #DFE1E5);
+  margin: 0 0 4px;
+}
+
+.v1-group-description {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary, #8C8E94);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Variant group container */
+.v1-variants-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Variant card */
+.v1-variant-card {
+  background: var(--transparent-white-5, rgba(255,255,255,0.04));
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 10px;
+  padding: 20px 20px 24px;
+}
+
+.v1-variant-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.v1-variant-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 20px;
+  padding: 0 6px;
+  background: var(--transparent-white-10, rgba(255,255,255,0.08));
+  border-radius: 4px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-secondary, #8C8E94);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.v1-variant-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.v1-variant-title {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-default, #DFE1E5);
+  margin: 0;
+}
+
+.v1-variant-tag {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 1px 6px;
+  border-radius: 3px;
+  color: var(--text-secondary, #8C8E94);
+  border: 1px solid var(--tool-window-border, #26282C);
+}
+
+.v1-variant-description {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-secondary, #8C8E94);
+  margin: 0 0 16px 40px;
+  line-height: 1.5;
+}
+
+.v1-variant-body {
+  margin-left: 40px;
+}
+
+/* Demo columns — always vertical, terminals are too wide to stack */
+.v1-demo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.v1-demo-col {
+  width: 100%;
+}
+
+.v1-interactive-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--tool-window-border, #26282C);
+}
+
+/* Popup showcase box */
+.v1-popup-box {
+  padding: 12px 16px;
+  background: var(--transparent-white-5, rgba(255,255,255,0.03));
+  border: 1px solid var(--tool-window-border, #26282C);
+  border-radius: 8px;
+  display: inline-block;
+}
+
+/* Reset button */
+.v1-reset-btn {
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-link, #548AF7);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.v1-reset-btn:hover {
+  text-decoration: underline;
+}
+
+/* Trade-off table */
+.v1-tradeoff-table-wrap {
+  overflow-x: auto;
+  margin-top: 16px;
+}
+
+.v1-tradeoff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 12px;
+  color: var(--text-default, #DFE1E5);
+}
+
+.v1-tradeoff-table thead tr {
+  border-bottom: 1px solid var(--border-default, #3C3F41);
+}
+
+.v1-tradeoff-table th {
+  text-align: left;
+  padding: 8px 12px;
+  color: var(--text-secondary, #8C8E94);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.v1-tradeoff-table tbody tr {
+  border-bottom: 1px solid var(--border-default, #3C3F41);
+}
+
+.v1-tradeoff-table td {
+  padding: 8px 12px;
+}
+
+.v1-tradeoff-num {
+  font-weight: 700;
+  color: var(--text-secondary, #8C8E94);
+  white-space: nowrap;
+}
+
+.v1-tradeoff-name {
+  font-weight: 500;
+  white-space: nowrap;
+}

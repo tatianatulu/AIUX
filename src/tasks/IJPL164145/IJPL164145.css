@@ -1,0 +1,812 @@
+.ijpl164145-editor-terminal-host {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.ijpl164145-editor-terminal-host .terminal-window-wrapper {
+  flex: 1;
+  min-height: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ijpl164145-clean-notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  max-width: 1120px;
+  margin-bottom: 16px;
+}
+
+.ijpl164145-clean-note {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, rgba(128, 128, 128, 0.22));
+  background: var(--content-bg, rgba(255, 255, 255, 0.02));
+}
+
+.ijpl164145-clean-note strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ijpl164145-main-window-wrap {
+  position: relative;
+  height: min(82vh, 900px);
+  max-width: 1180px;
+  overflow: hidden;
+}
+
+.ijpl164145-center-stage-host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.ijpl164145-center-stage-host .terminal-window-wrapper,
+.ijpl164145-center-stage-terminal {
+  flex: 1;
+  min-height: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.ijpl164145-main-window-wrap--center-terminal .main-window-editor-tabs {
+  display: none;
+}
+
+.ijpl164145-main-window-wrap--center-terminal .main-window-stripe-left .stripe-section-bottom [title="Terminal"] {
+  display: none;
+}
+
+.ijpl164145-main-window-wrap--center-terminal .main-window-editor-content {
+  height: 100%;
+}
+
+.ijpl164145-main-window-wrap--center-terminal .editor {
+  height: 100%;
+}
+
+.ijpl164145-main-window-wrap--maximize {
+  height: min(82vh, 900px);
+}
+
+/* ── Non-smooth maximize ─────────────────────────────────────────────────── */
+
+.ijpl164145-main-window-wrap--maximize:not(.ijpl164145-main-window-wrap--smooth-tool-windows) .main-window-top-row {
+  display: none;
+}
+
+.ijpl164145-main-window-wrap--maximize:not(.ijpl164145-main-window-wrap--smooth-tool-windows) .main-window-content,
+.ijpl164145-main-window-wrap--maximize:not(.ijpl164145-main-window-wrap--smooth-tool-windows) .main-window-center {
+  gap: 0;
+}
+
+/* Override the new wrapper div's inline height so the terminal can expand */
+.ijpl164145-main-window-wrap--maximize:not(.ijpl164145-main-window-wrap--smooth-tool-windows) .main-window-bottom-panel-wrap {
+  flex: 1 1 auto !important;
+  height: auto !important;
+  min-height: 0;
+  margin-top: 0;
+}
+
+/* Hide the resize handle; nothing to resize when maximized */
+.ijpl164145-main-window-wrap--maximize:not(.ijpl164145-main-window-wrap--smooth-tool-windows) .main-window-resize-handle-bottom {
+  display: none;
+}
+
+/* Stretch the tool window content inside the wrapper */
+.ijpl164145-main-window-wrap--maximize .main-window-tool-window-bottom,
+.ijpl164145-main-window-wrap--maximize .tool-window,
+.ijpl164145-main-window-wrap--maximize .terminal-window-wrapper {
+  height: 100% !important;
+}
+
+/* Stripe buttons show as default (unselected) when maximized — panels are hidden so
+   selected/inactive highlights are misleading. Reset both .stripe-selected and
+   .stripe-inactive to look like .stripe-default. */
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected .stripe-hover-bg,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive .stripe-hover-bg {
+  background: transparent;
+}
+
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected .stripe-icon,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive .stripe-icon {
+  color: var(--stripe-icon-color, currentColor);
+}
+
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected .stripe-icon img,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected .stripe-icon svg,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive .stripe-icon img,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive .stripe-icon svg {
+  filter: none;
+}
+
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected .stripe-badge,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive .stripe-badge {
+  background: var(--stripe-badge-default, var(--stripe-badge-inactive));
+}
+
+/* Hover still gives feedback */
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected:hover .stripe-hover-bg,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-selected.stripe-hovered .stripe-hover-bg,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive:hover .stripe-hover-bg,
+.ijpl164145-main-window-wrap--maximize .main-window-stripe .stripe-inactive.stripe-hovered .stripe-hover-bg {
+  background: var(--stripe-default-hover-bg);
+}
+
+/* ── Smooth-transition maximize ──────────────────────────────────────────── */
+
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-center {
+  /* --ijpl164145-terminal-height is set via inline style from JS to match the
+     library's actual bottom panel height, avoiding a jump when toggling this mode. */
+  --ijpl164145-tool-window-motion-duration: 300ms;
+  --ijpl164145-tool-window-motion-curve: cubic-bezier(0.2, 0, 0, 1);
+  --ijpl164145-tool-window-fade-duration: 120ms;
+  --ijpl164145-tool-window-fade-delay: 160ms;
+}
+
+/* The resize handle has margin-top/bottom: -2px which cancel its 4px height to 0
+   effective flex space, so top-row flex-basis only needs to subtract terminal height. */
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-top-row {
+  flex: 0 0 calc(100% - var(--ijpl164145-terminal-height));
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    flex-basis var(--ijpl164145-tool-window-motion-duration) var(--ijpl164145-tool-window-motion-curve);
+}
+
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-left-panel-column,
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-editor-area,
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-tool-window-left,
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-tool-window-right,
+.ijpl164145-main-window-wrap--smooth-tool-windows .terminal-window-wrapper {
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    width var(--ijpl164145-tool-window-motion-duration) var(--ijpl164145-tool-window-motion-curve),
+    height var(--ijpl164145-tool-window-motion-duration) var(--ijpl164145-tool-window-motion-curve),
+    flex-basis var(--ijpl164145-tool-window-motion-duration) var(--ijpl164145-tool-window-motion-curve);
+}
+
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-top-row > * {
+  opacity: 1;
+  transition: opacity var(--ijpl164145-tool-window-fade-duration) linear;
+}
+
+/* Control the wrapper height (overrides inline style) so it can animate */
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-bottom-panel-wrap {
+  height: var(--ijpl164145-terminal-height) !important;
+  min-height: 0;
+  transition: height var(--ijpl164145-tool-window-motion-duration) var(--ijpl164145-tool-window-motion-curve);
+}
+
+.ijpl164145-main-window-wrap--smooth-tool-windows .main-window-tool-window-bottom {
+  height: 100% !important;
+}
+
+.ijpl164145-main-window-wrap--smooth-tool-windows.ijpl164145-main-window-wrap--maximize .main-window-top-row {
+  flex-basis: 0;
+  height: 0;
+}
+
+.ijpl164145-main-window-wrap--smooth-tool-windows.ijpl164145-main-window-wrap--maximize .main-window-top-row > * {
+  opacity: 0;
+  transition-delay: var(--ijpl164145-tool-window-fade-delay);
+}
+
+.ijpl164145-header-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* inline/* icons (expand, collapse) use a secondary stroke color by design,
+   but in tool-window action areas they should match the default icon stroke. */
+.ijpl164145-header-controls .icon path[stroke]:not([stroke="none"]) {
+  stroke: var(--icon-default-stroke, #ced0d6);
+}
+
+.ijpl164145-context-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+}
+
+.ijpl164145-editor-tab-popup {
+  position: fixed;
+  z-index: 91;
+}
+
+.ijpl164145-hover-wrap {
+  position: relative;
+}
+
+.ijpl164145-main-window-wrap .main-window {
+  width: 100%;
+  height: 100%;
+  min-height: 0 !important;
+}
+
+.ijpl164145-main-window-wrap .main-window-content {
+  min-height: 0;
+}
+
+.ijpl164145-maximize-controls {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* Floating "Move back to Terminal" button — top-right corner, over terminal content */
+.ijpl164145-editor-terminal-float-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 10;
+}
+
+/* ── Narrow layout ───────────────────────────────────────────────────────────
+   Strategy: CSS Grid on .main-window-center + display:contents on .main-window-top-row.
+   This "dissolves" the top-row so its children (panels, resize handles, editor)
+   become direct grid items. Column widths come from the library's own inline styles
+   (panel widths) so resize dragging remains fully functional — no hardcoded px values.
+
+   Grid columns:  [left-panel][left-resize][editor 1fr][right-resize][right-panel]
+   Grid rows:     [editor-area 1fr][bottom-resize][bottom-panel]
+
+   Panel resize handles (4px wide, -2px margins each side = 0px outer width) auto-size
+   their columns to 0px and visually overflow 2px into each neighbour — exactly matching
+   the normal flex layout behaviour.
+
+   Right panel gets margin-left:4px to mirror the left panel's margin-right:4px gap.
+──────────────────────────────────────────────────────────────────────────── */
+
+.ijpl164145-main-window-wrap--narrow .main-window-center {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  grid-template-rows: 1fr auto auto;
+  position: relative;
+}
+
+/* Dissolve the top-row flex container; its children become direct grid items */
+.ijpl164145-main-window-wrap--narrow .main-window-top-row {
+  display: contents;
+}
+
+/* Left panel → column 1, all rows (full height) */
+.ijpl164145-main-window-wrap--narrow .main-window-left-panel-column {
+  position: static;
+  height: auto;
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+/* Left resize handle → column 2, editor row only.
+   Restricted to row 1 so it doesn't extend over the terminal toolbar with col-resize cursor.
+   Must keep position:relative so the ::before pseudo-element (position:absolute; inset:0)
+   stays contained within the handle — with position:static it would escape to fill the
+   entire .main-window-center (position:relative), making col-resize appear everywhere. */
+.ijpl164145-main-window-wrap--narrow .main-window-resize-handle-left {
+  position: relative;
+  height: auto;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+/* Editor area → column 3, top row only */
+.ijpl164145-main-window-wrap--narrow .main-window-editor-area {
+  grid-column: 3;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/* Right resize handle → column 4, editor row only. Same ::before containment reasoning. */
+.ijpl164145-main-window-wrap--narrow .main-window-resize-handle-right {
+  position: relative;
+  height: auto;
+  grid-column: 4;
+  grid-row: 1;
+}
+
+/* Right panel → column 5, all rows (full height).
+   margin-left:4px mirrors the left panel's margin-right:4px gap from the editor. */
+.ijpl164145-main-window-wrap--narrow .main-window-right-panel-wrap {
+  position: static;
+  height: auto;
+  grid-column: 5;
+  grid-row: 1 / -1;
+  margin-left: 4px;
+}
+
+/* Bottom resize handle → editor column, middle row; clear margins from old approach */
+.ijpl164145-main-window-wrap--narrow .main-window-resize-handle-bottom {
+  grid-column: 3;
+  grid-row: 2;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Bottom panel → editor column, bottom row; clear margins from old approach */
+.ijpl164145-main-window-wrap--narrow .main-window-bottom-panel-wrap {
+  grid-column: 3;
+  grid-row: 3;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Custom trigger button for layout mode dropdown (matches ToolbarIconButton style) */
+.ijpl164145-layout-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 5px;
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--icon-default-stroke, #ced0d6);
+}
+
+.ijpl164145-layout-trigger:hover {
+  background: var(--toolbar-icon-hover-bg, rgba(255, 255, 255, 0.06));
+}
+
+.ijpl164145-layout-trigger[aria-expanded="true"] {
+  background: var(--icon-button-pressed-bg);
+}
+
+.ijpl164145-layout-trigger[aria-expanded="true"]:hover {
+  background: var(--icon-button-pressed-bg);
+}
+
+/* Layout mode horizontal popup (matches Figma "New popup" design) */
+.ijpl164145-layout-popup {
+  position: fixed;
+  z-index: 91;
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  padding: 4px;
+  background: var(--container-popup-bg, #26282c);
+  border: 0.5px solid var(--container-popup-border, #33353b);
+  border-radius: 8px;
+  box-shadow: 0px 8px 32px 0px rgba(0, 0, 0, 0.4);
+  transform: translateX(-100%);
+}
+
+.ijpl164145-layout-popup-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 80px;
+  padding: 6px 0;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-default, #d1d3d9);
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+  transition: background 100ms;
+}
+
+.ijpl164145-layout-popup-cell:hover {
+  background: var(--selection-bg-hovered, rgba(255, 255, 255, 0.07));
+}
+
+.ijpl164145-layout-popup-cell--active {
+  background: var(--selection-bg-active-muted, #233558);
+}
+
+.ijpl164145-layout-popup-cell--active:hover {
+  background: var(--selection-bg-active-muted, #233558);
+}
+
+/* ── Layout Management V2 popup (2-row grid) ─────────────────────────────── */
+
+.ijpl164145-layout-popup-v2 {
+  position: fixed;
+  z-index: 91;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px;
+  background: var(--container-popup-bg, #26282c);
+  border: 0.5px solid var(--container-popup-border, #33353b);
+  border-radius: 8px;
+  box-shadow: 0px 8px 32px 0px rgba(0, 0, 0, 0.4);
+  transform: translateX(-100%);
+}
+
+.ijpl164145-layout-popup-v2-row {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+}
+
+.ijpl164145-layout-popup-v2-divider {
+  height: 1px;
+  background: var(--container-divider, rgba(255, 255, 255, 0.08));
+  margin: 0 4px;
+}
+
+/* ── V2 panel-left mode: terminal docked to left side at full height ──────── */
+
+.ijpl164145-main-window-wrap--panel-left .main-window-center {
+  display: grid;
+  grid-template-columns: 240px auto 1fr auto;
+  grid-template-rows: 1fr;
+  position: relative;
+}
+
+.ijpl164145-main-window-wrap--panel-left .main-window-top-row {
+  display: contents;
+}
+
+/* Terminal panel in first column, full height */
+.ijpl164145-main-window-wrap--panel-left .main-window-bottom-panel-wrap {
+  grid-column: 1;
+  grid-row: 1;
+  width: 240px;
+  height: auto;
+  margin: 0;
+}
+
+.ijpl164145-main-window-wrap--panel-left .main-window-tool-window-bottom,
+.ijpl164145-main-window-wrap--panel-left .terminal-window-wrapper {
+  height: 100%;
+  max-height: none;
+}
+
+/* Left stripe/panel in second column */
+.ijpl164145-main-window-wrap--panel-left .main-window-left-panel-column {
+  position: static;
+  height: auto;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.ijpl164145-main-window-wrap--panel-left .main-window-resize-handle-left,
+.ijpl164145-main-window-wrap--panel-left .main-window-resize-handle-bottom,
+.ijpl164145-main-window-wrap--panel-left .main-window-resize-handle-right {
+  display: none;
+}
+
+/* Editor area in third column */
+.ijpl164145-main-window-wrap--panel-left .main-window-editor-area {
+  grid-column: 3;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/* Right panel in fourth column */
+.ijpl164145-main-window-wrap--panel-left .main-window-right-panel-wrap {
+  position: static;
+  height: auto;
+  grid-column: 4;
+  grid-row: 1;
+}
+
+/* ── V2 panel-right mode: terminal docked to right side at full height ────── */
+
+.ijpl164145-main-window-wrap--panel-right .main-window-center {
+  display: grid;
+  grid-template-columns: auto 1fr auto 240px;
+  grid-template-rows: 1fr;
+  position: relative;
+}
+
+.ijpl164145-main-window-wrap--panel-right .main-window-top-row {
+  display: contents;
+}
+
+/* Left panel in first column */
+.ijpl164145-main-window-wrap--panel-right .main-window-left-panel-column {
+  position: static;
+  height: auto;
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* Editor area in second column */
+.ijpl164145-main-window-wrap--panel-right .main-window-editor-area {
+  grid-column: 2;
+  grid-row: 1;
+  min-height: 0;
+}
+
+/* Right panel in third column */
+.ijpl164145-main-window-wrap--panel-right .main-window-right-panel-wrap {
+  position: static;
+  height: auto;
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.ijpl164145-main-window-wrap--panel-right .main-window-resize-handle-left,
+.ijpl164145-main-window-wrap--panel-right .main-window-resize-handle-right,
+.ijpl164145-main-window-wrap--panel-right .main-window-resize-handle-bottom {
+  display: none;
+}
+
+/* Terminal panel in fourth column, full height */
+.ijpl164145-main-window-wrap--panel-right .main-window-bottom-panel-wrap {
+  grid-column: 4;
+  grid-row: 1;
+  width: 240px;
+  height: auto;
+  margin: 0;
+}
+
+.ijpl164145-main-window-wrap--panel-right .main-window-tool-window-bottom,
+.ijpl164145-main-window-wrap--panel-right .terminal-window-wrapper {
+  height: 100%;
+  max-height: none;
+}
+
+/* ── AI Chat mock editor content ─────────────────────────────────────────── */
+
+.ijpl164145-ai-chat-host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--editor-bg, #1e1f22);
+  overflow: hidden;
+}
+
+.ijpl164145-ai-chat-messages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+}
+
+.ijpl164145-ai-chat-message {
+  display: flex;
+}
+
+.ijpl164145-ai-chat-message--user {
+  justify-content: flex-end;
+}
+
+.ijpl164145-ai-chat-message--ai {
+  justify-content: flex-start;
+}
+
+.ijpl164145-ai-chat-bubble {
+  max-width: 72%;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-default, #d1d3d9);
+}
+
+.ijpl164145-ai-chat-message--user .ijpl164145-ai-chat-bubble {
+  background: var(--selection-bg-active-muted, #233558);
+  border-radius: 10px 10px 2px 10px;
+}
+
+.ijpl164145-ai-chat-message--ai .ijpl164145-ai-chat-bubble {
+  background: var(--container-popup-bg, #2b2d30);
+  border: 1px solid var(--border-primary, rgba(255,255,255,0.09));
+  border-radius: 10px 10px 10px 2px;
+}
+
+.ijpl164145-ai-chat-bubble code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+
+.ijpl164145-ai-chat-input-row {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border-primary, rgba(255,255,255,0.09));
+}
+
+/* ── V2 Unified prototype ─────────────────────────────────────────────────── */
+
+/* Outer wrapper for the unified prototype — needed for absolute overlay positioning */
+.ijpl164145-unified-outer {
+  position: relative;
+}
+
+/* Two-state drop hint: drag started but tab not yet over editor (10% — ToolWindow.DragAndDrop.editorHintBackground proposed key).
+   Uses ::after so the tint is visible over child element backgrounds. */
+.ijpl164145-main-window-wrap--drag-hint .main-window-editor-area,
+.ijpl164145-main-window-wrap--drag-active .main-window-editor-area {
+  position: relative;
+}
+
+.ijpl164145-main-window-wrap--drag-hint .main-window-editor-area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(54, 106, 207, 0.20); /* #366ACF4D — new proposed token */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Tab is hovering over editor — active drop zone (30% — ToolWindow.DragAndDrop.areaBackground #366ACF4D). */
+.ijpl164145-main-window-wrap--drag-active .main-window-editor-area::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(54, 106, 207, 0.30); /* #366ACF4D */
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Highlight bottom panel while an editor tab is being dragged back to tool window. */
+.ijpl164145-main-window-wrap--editor-drag-hint .main-window-bottom-panel-wrap,
+.ijpl164145-main-window-wrap--editor-drag-active .main-window-bottom-panel-wrap {
+  position: relative;
+}
+
+.ijpl164145-main-window-wrap--editor-drag-hint .main-window-bottom-panel-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(54, 106, 207, 0.20); /* #366ACF33 — hint, drag started */
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ijpl164145-main-window-wrap--editor-drag-active .main-window-bottom-panel-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(54, 106, 207, 0.30); /* #366ACF4D — active, hovering */
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* VCS Log content hosted in editor tab */
+.ijpl164145-vcs-editor-host {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.ijpl164145-vcs-editor-host .vcs-log-window {
+  flex: 1;
+  min-height: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+
+
+/* ── Drag Zone Experiment prototype overlay ───────────────────────────────── */
+
+/* Overlay container — positioned over the editor area from JS */
+.ijpl164145-drag-zone-overlay {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  pointer-events: none;
+}
+
+/* Inner container: matches Figma "Frame 10" — dashed border, rounded, centered content */
+.ijpl164145-drag-zone-inner {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+/* V1 idle: dark bg, gray dashed border, 50% opacity content */
+.ijpl164145-drag-zone-inner--v1-idle {
+  background: var(--container-tool-window-bg, #191a1c);
+  border: 2px dashed var(--container-tool-window-border, #383a3d);
+}
+.ijpl164145-drag-zone-inner--v1-idle .ijpl164145-drag-zone-icon,
+.ijpl164145-drag-zone-inner--v1-idle .ijpl164145-drag-zone-label {
+  opacity: 0.5;
+}
+
+/* Blue-tint idle: solid subtle blue bg, blue dashed border, dim blue icon/text */
+.ijpl164145-drag-zone-inner--blue-tint-idle {
+  background: #1c2840;
+  border: 3px dashed #2a4272;
+}
+.ijpl164145-drag-zone-inner--blue-tint-idle .ijpl164145-drag-zone-icon,
+.ijpl164145-drag-zone-inner--blue-tint-idle .ijpl164145-drag-zone-label {
+  opacity: 0.5;
+  color: var(--blue-70, #2f5eb9);
+  --icon-default-stroke: var(--blue-70, #2f5eb9);
+}
+
+.ijpl164145-drag-zone-frame--blue-tint-idle {
+  background: #1c2840;
+}
+
+/* Active: blue bg, blue dashed border, full blue icon/text */
+.ijpl164145-drag-zone-inner--blue {
+  background: var(--selection-bg-active-muted, #233558);
+  border: 2px dashed var(--blue-90, #2f5eb9);
+}
+.ijpl164145-drag-zone-inner--blue .ijpl164145-drag-zone-label {
+  color: var(--blue-90, #2f5eb9);
+}
+.ijpl164145-drag-zone-inner--blue .ijpl164145-drag-zone-icon {
+  color: var(--blue-90, #2f5eb9);
+  --icon-default-stroke: var(--blue-50, #94a7d4);
+}
+
+.ijpl164145-drag-zone-icon {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-default-stroke, #ced0d6);
+}
+
+.ijpl164145-drag-zone-label {
+  font-family: Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--text-default, #d1d3d9);
+  white-space: nowrap;
+}
+
+/* Outer wrapper matching Figma "Frame 9" padding */
+.ijpl164145-drag-zone-frame {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 12px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+.ijpl164145-drag-zone-frame--v1-idle {
+  background: var(--container-tool-window-bg, #191a1c);
+}
+
+.ijpl164145-drag-zone-frame--blue {
+  background: var(--selection-bg-active-muted, #233558);
+}
+
+.ijpl164145-ai-chat-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--container-popup-bg, #2b2d30);
+  border: 1px solid var(--border-primary, rgba(255,255,255,0.12));
+  border-radius: 6px;
+  color: var(--text-default, #d1d3d9);
+  font-size: 13px;
+  padding: 7px 10px;
+  outline: none;
+  font-family: Inter, sans-serif;
+}

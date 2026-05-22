@@ -1,0 +1,373 @@
+/*
+ * IJPL164145Prototype.css — IJPL-164145 task-specific overrides for the prototype shell.
+ *
+ * The shared .dt-* layout classes come from DialKitShell. Only IJPL-164145-specific rules belong here.
+ */
+
+/*
+ * Some prototype pages wrap TerminalMainWindow in an extra div
+ * (e.g. .ijpl164145-hover-wrap in HoverReturn, or an anonymous div in Maximize).
+ * Make any such direct-child div that contains the main window flex-fill.
+ */
+.dt-ide-content > div:has(.ijpl164145-main-window-wrap) {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Prototype main window wrapper fills the IDE area */
+.dt-ide-content .ijpl164145-main-window-wrap {
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+  width: 100%;
+  max-width: none !important;
+}
+
+/* Maximize prototype's checkboxes live in the right panel — hide from IDE */
+.dt-ide-content .ijpl164145-maximize-controls {
+  display: none;
+}
+
+/* ── Flow pages ───────────────────────────────────────────────────────────────
+   Outer wrapper for flow snapshot pages. Needs position:relative so the
+   context-menu popup overlays are positioned relative to this container
+   (not the viewport), keeping them inside the IDE area card.
+   The TerminalMainWindow inside has overflow:hidden so the popup, being a
+   sibling, is not clipped.
+*/
+
+.dt-ide-content .ijpl-flow-outer {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Flow pages must fill the IDE area the same way prototype pages do */
+.dt-ide-content .ijpl-flow-outer > .ijpl164145-main-window-wrap {
+  flex: 1;
+  min-height: 0;
+  height: auto !important;
+  width: 100%;
+  max-width: none !important;
+}
+
+/* Context-menu overlay popup — absolute inside .ijpl-flow-outer.
+   Exact top/left/bottom/right are injected as inline styles by the
+   component (measured via getBoundingClientRect so they're always
+   anchored to the actual target tab regardless of viewport size or
+   whether the project panel is open). */
+.ijpl-flow-popup {
+  position: absolute;
+  z-index: 100;
+  pointer-events: none; /* flow pages are read-only demos */
+}
+
+/* Plus button trailing icon container */
+.ijpl-flow-plus-trailing {
+  display: flex;
+  align-items: center;
+}
+
+/* ── Handoff page ─────────────────────────────────────────────────────────────
+   The handoff page uses the .markdown-page base class for typography.
+   Task-specific layout classes below extend it.
+*/
+
+.ijpl-handoff {
+  max-width: 900px;
+}
+
+.ijpl-handoff-intro {
+  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+  margin-bottom: 24px;
+}
+
+.ijpl-handoff-intro a {
+  color: var(--link-color, #5c9cf5);
+}
+
+/* Two- or three-column context menu showcase */
+.ijpl-handoff-menus-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 16px 0 28px;
+}
+
+.ijpl-handoff-menu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ijpl-handoff-menu-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.55));
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ── Static menu showcase ────────────────────────────────────────────────────
+   Handoff-page menu previews. Uses plain HTML instead of the kit Popup
+   component to avoid fighting position:absolute/z-index in a static context.
+*/
+
+.ijpl-static-menu {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 220px;
+  background: var(--popup-bg, #2b2b2b);
+  border: 1px solid var(--popup-border, rgba(255, 255, 255, 0.12));
+  border-radius: 8px;
+  padding: 4px 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.ijpl-static-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 8px;
+  font-size: 13px;
+  color: var(--text-default, #ced0d6);
+  user-select: none;
+}
+
+.ijpl-static-menu-item--highlighted {
+  color: var(--text-default, #ced0d6);
+  font-weight: 500;
+}
+
+.ijpl-static-menu-item-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 3px;
+  background: transparent;
+}
+
+/* Placeholder dots for move/return icons — avoids inline SVG data URI issues */
+.ijpl-static-menu-item-icon--move::after,
+.ijpl-static-menu-item-icon--return::after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 4px auto 0;
+  border-radius: 2px;
+  background: rgba(206, 208, 214, 0.45);
+}
+
+.ijpl-static-menu-item-label {
+  flex: 1;
+}
+
+.ijpl-static-menu-item-shortcut {
+  font-size: 11px;
+  color: var(--text-secondary, rgba(206, 208, 214, 0.55));
+  font-family: monospace;
+  margin-left: 16px;
+}
+
+.ijpl-static-menu-sep {
+  height: 1px;
+  background: var(--popup-border, rgba(255, 255, 255, 0.1));
+  margin: 3px 0;
+}
+
+/* Return label comparison */
+.ijpl-handoff-labels-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0 28px;
+}
+
+.ijpl-handoff-label-card {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ijpl-handoff-label-card--shipped {
+  border-color: rgba(60, 180, 100, 0.35);
+  background: rgba(60, 180, 100, 0.04);
+}
+
+.ijpl-handoff-label-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ijpl-handoff-label-title {
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.ijpl-handoff-label-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ijpl-handoff-label-examples code {
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.ijpl-handoff-label-note {
+  font-size: 12px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+  margin: 0;
+}
+
+/* Badge chips */
+.ijpl-handoff-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.18);
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.ijpl-handoff-badge--shipped {
+  background: rgba(60, 180, 100, 0.2);
+  color: #6ddc9a;
+}
+
+.ijpl-handoff-badge--new {
+  background: rgba(255, 190, 60, 0.18);
+  color: #ffc857;
+}
+
+.ijpl-handoff-badge--exists {
+  background: rgba(60, 180, 100, 0.18);
+  color: #6ddc9a;
+}
+
+/* Drag highlight color swatches */
+.ijpl-handoff-colors-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 16px 0 12px;
+}
+
+.ijpl-handoff-color-card {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(128, 128, 128, 0.22);
+  background: rgba(255, 255, 255, 0.02);
+  flex: 1;
+  min-width: 260px;
+  max-width: 420px;
+}
+
+.ijpl-handoff-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  border: 1px solid rgba(128, 128, 128, 0.3);
+  flex-shrink: 0;
+}
+
+.ijpl-handoff-color-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ijpl-handoff-color-hex {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ijpl-handoff-color-desc {
+  font-size: 12px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.6));
+}
+
+.ijpl-handoff-color-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.ijpl-handoff-color-key code {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+/* Keyboard shortcut table */
+.ijpl-handoff-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 28px;
+  font-size: 13px;
+}
+
+.ijpl-handoff-table th,
+.ijpl-handoff-table td {
+  text-align: left;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.18);
+}
+
+.ijpl-handoff-table th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.5));
+}
+
+.ijpl-handoff-table kbd {
+  display: inline-block;
+  font-family: monospace;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+/* DemoPlayer inside the right panel — ensure it doesn't scroll out of view */
+.dt-rp__controls .demo-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dt-rp__controls .demo-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

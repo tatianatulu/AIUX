@@ -1,0 +1,792 @@
+/* ── UX-3727 Non-modal Settings: Project Attribution ── */
+
+/* Pure black canvas behind prototypes so kit/dialog chrome reads clearly vs site chrome */
+.app-layout.ux3727-task .content {
+    background: #000;
+}
+
+/* Centering wrapper for the settings dialog */
+.ux3727-dialog-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 0;
+}
+
+/* ── Project badge in dialog header ── */
+.ux3727-header-project {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.ux3727-header-project-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    position: relative;
+}
+
+.ux3727-header-project-icon .project-icon-background {
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+}
+
+.ux3727-header-project-icon .project-icon-text {
+    font-size: 9px;
+}
+
+.ux3727-header-title {
+    color: var(--dialog-header-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ux3727-header-separator {
+    color: var(--dialog-header-text);
+    opacity: 0.4;
+    margin: 0 2px;
+}
+
+.ux3727-header-project-name {
+    color: var(--dialog-header-text);
+    opacity: 0.7;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Layer D — attribution “color accent” demos: thin inset strip (no Figma-style header gradient) */
+.ux3727-attribution-color-accent.ux3727-accent-cobalt .dialog-header {
+    box-shadow: inset 3px 0 0 #3574f0;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-violet .dialog-header {
+    box-shadow: inset 3px 0 0 #874ece;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-amber .dialog-header {
+    box-shadow: inset 3px 0 0 #e08855;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-rust .dialog-header {
+    box-shadow: inset 3px 0 0 #ea580c;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-olive .dialog-header {
+    box-shadow: inset 3px 0 0 #a1a359;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-grass .dialog-header {
+    box-shadow: inset 3px 0 0 #5fad65;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-ocean .dialog-header {
+    box-shadow: inset 3px 0 0 #24a394;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-sky .dialog-header {
+    box-shadow: inset 3px 0 0 #0ea5e9;
+}
+
+.ux3727-attribution-color-accent.ux3727-accent-plum .dialog-header {
+    box-shadow: inset 3px 0 0 #d946ef;
+}
+
+/* Clickable macOS traffic-light close (CustomSettingsDialog uses <button>) */
+button.dialog-header-macos-button {
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* ── Island banners under header: inset from dialog sides ── */
+.ux3727-info-banner-wrap,
+.ux3727-mismatch-banner {
+    flex-shrink: 0;
+    padding: 12px 12px 0px;
+    box-sizing: border-box;
+}
+
+/* ── Controls panel for switching project context ── */
+.ux3727-controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background: var(--dialog-content-bg, #2b2d30);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.ux3727-controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-default);
+    white-space: nowrap;
+}
+
+.ux3727-controls select {
+    background: var(--input-bg, #1e1f22);
+    color: var(--text-default, #bcbec4);
+    border: 1px solid var(--input-border, #43454a);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.ux3727-controls select:focus {
+    outline: none;
+    border-color: var(--focus-border, #3574f0);
+}
+
+.ux3727-controls-hint {
+    font-size: 13px;
+    opacity: 0.75;
+}
+
+.ux3727-inline-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Figma Dialog options — header DO2 */
+.ux3727-header-icon-first {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+/* Figma DO4 — project row above tree search (padding matches mockup) */
+.ux3727-tree-project-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 13px 0;
+    flex-shrink: 0;
+}
+
+.settings-tree-search.ux3727-tree-search-below-project {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+/* Section 1 flow stepper */
+.ux3727-flow-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 8px 0 4px;
+}
+
+.ux3727-flow-btn {
+    padding: 6px 14px;
+    font-size: 13px;
+    border-radius: 4px;
+    border: 1px solid var(--input-border, #43454a);
+    background: var(--input-bg, #1e1f22);
+    color: var(--text-default, #bcbec4);
+    cursor: pointer;
+}
+
+.ux3727-flow-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.ux3727-flow-step-label {
+    font-size: 13px;
+}
+
+.ux3727-flow-caption {
+    margin-top: 0;
+    margin-bottom: 16px;
+}
+
+/* Section 1 — IDE preview + scenario rail: two bands in normal document flow (no z-index fights) */
+.ux3727-section1-flow {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+}
+
+/* Clip overlays to the shell so floating Settings cannot draw past the IDE frame onto the rail */
+.ux3727-section1-flow .ux3727-figma-shell {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+/* Second band: scenario controls — separate background + border from page (#000) and from IDE */
+.ux3727-section1-scenario-rail {
+    flex: 0 0 auto;
+    margin-top: 32px;
+    padding: 20px 20px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.03);
+    box-sizing: border-box;
+}
+
+.ux3727-section1-scenario-rail .demo-container {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+/* One outer chrome only — rail provides border/background */
+.ux3727-section1-scenario-rail .demo-controls {
+    border: none;
+    background: transparent;
+    padding: 12px 4px 4px;
+}
+
+/* ── Side-by-side comparison layout ── */
+.ux3727-comparison {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 0;
+    flex-wrap: wrap;
+}
+
+.ux3727-comparison-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.ux3727-comparison-label {
+    font-size: 12px;
+    color: var(--text-default);
+    opacity: 0.6;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ── Pin button in dialog header ── */
+.ux3727-pin-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    cursor: pointer;
+    opacity: 0.5;
+    flex-shrink: 0;
+    margin-left: auto;
+    padding: 0;
+    color: var(--dialog-header-text, #bcbec4);
+    transition: opacity 0.15s, background 0.15s;
+}
+
+.ux3727-pin-button:hover {
+    opacity: 0.8;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.ux3727-pin-button-active {
+    opacity: 1;
+    color: var(--focus-border, #3574f0);
+}
+
+.ux3727-pin-button-active:hover {
+    opacity: 1;
+}
+
+/* ── Multi-project layout (IDE + settings side by side) ── */
+.ux3727-multi-project-layout {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 16px 0;
+}
+
+.ux3727-ide-window-wrapper {
+    flex: 1;
+    min-width: 0;
+    max-width: 720px;
+}
+
+.ux3727-settings-beside-ide {
+    flex-shrink: 0;
+}
+
+/* Figma-style: MainWindow + floating settings (overlays, no modal scrim)
+ * Section 1 “Several projects, with pin” — Frame 1 (node 2661:37912):
+ * Dialog / Settings at (323, 153) in a 1536×960 IDE frame; dialog 891×653 (node 2605:35395).
+ * Height: fit the viewport by default, capped at Figma 960px; width capped at 1536px. */
+.ux3727-figma-shell {
+    position: relative;
+    width: 100%;
+    max-width: 1536px;
+    height: min(960px, calc(100vh - 260px));
+    min-height: 420px;
+    max-height: 960px;
+    box-sizing: border-box;
+}
+
+.ux3727-figma-shell .main-window {
+    max-height: 100%;
+}
+
+/* When Settings is open: focus is on Settings — IDE chrome reads inactive; Settings surface reads active. */
+.ux3727-figma-shell--settings-open .main-window {
+    opacity: 0.9;
+    filter: saturate(0.88);
+    transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+/* No extra blue ring on Settings — dialog already has island chrome; ring looked like a bug */
+
+.ux3727-nm-overlay-root {
+    position: absolute;
+    inset: 0;
+    z-index: 500;
+    pointer-events: none;
+}
+
+.ux3727-nm-settings-float {
+    pointer-events: auto;
+    position: absolute;
+    /* Scale with shell width — same ratios as Figma */
+    left: calc(100% * 323 / 1536);
+    top: calc(100% * 153 / 960);
+}
+
+
+/* ── Variant description above each prototype ── */
+.ux3727-variant-note {
+    font-size: 13px;
+    color: var(--text-default, #bcbec4);
+    opacity: 0.7;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Alert overlay — modal backdrop for kit Alert dialogs
+   ───────────────────────────────────────────────────────── */
+
+.ux3727-alert-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Part II — Project switcher dropdown
+   Trigger and menu use kit's .dropdown-* classes directly.
+   Only the row wrapper padding is custom.
+   ───────────────────────────────────────────────────────── */
+
+/* Unsaved changes confirmation panel inside the switcher menu */
+.ux3727-switcher-confirm {
+    padding: 8px 10px 8px;
+}
+
+.ux3727-switcher-confirm p {
+    font-size: 12px;
+    color: var(--text-default, #bcbec4);
+    margin: 0 0 8px 0;
+    line-height: 1.4;
+}
+
+.ux3727-switcher-confirm-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.ux3727-switcher-confirm-btn {
+    padding: 4px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    border: 1px solid var(--input-border, #43454a);
+    background: var(--input-bg, #1e1f22);
+    color: var(--text-default, #bcbec4);
+    transition: background 0.1s;
+}
+
+.ux3727-switcher-confirm-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.ux3727-switcher-confirm-btn--primary {
+    background: var(--focus-border, #3574f0);
+    color: #fff;
+    border-color: var(--focus-border, #3574f0);
+}
+
+.ux3727-switcher-confirm-btn--primary:hover {
+    background: #2563c8;
+}
+
+/* Override kit default gap (8px → 6px) for the tree panel */
+.ux3727-dialog-wrapper .settings-tree-panel,
+.ux3727-nm-settings-float .settings-tree-panel {
+    gap: 6px;
+}
+
+/* Matches Figma: Dropdown has 12px horizontal margin inside the 283px tree panel,
+   and 6px top padding (the outer Dropdown frame uses py-6px) */
+.ux3727-tree-project-row--switcher {
+    padding: 10px 12px 0;
+}
+
+.settings-tree-search.ux3727-tree-search-below-project {
+    padding-bottom: 0;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Part II — Approach comparison (Two vs One)
+   ───────────────────────────────────────────────────────── */
+
+.ux3727-approach-toggle {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--dialog-content-bg, #2b2d30);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    width: fit-content;
+}
+
+.ux3727-approach-btn {
+    padding: 6px 16px;
+    font-size: 13px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    color: var(--text-default, #bcbec4);
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ux3727-approach-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.ux3727-approach-btn--active {
+    background: var(--focus-border, #3574f0);
+    color: #fff;
+}
+
+.ux3727-approach-btn--active:hover {
+    background: #2563c8;
+}
+
+.ux3727-approach-info {
+    padding: 14px 16px;
+    background: var(--dialog-content-bg, #2b2d30);
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.ux3727-approach-summary {
+    font-size: 13px;
+    margin: 0 0 12px 0;
+    opacity: 0.9;
+}
+
+.ux3727-approach-procon {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ux3727-approach-procon-title {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.5;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--text-default, #bcbec4);
+}
+
+.ux3727-approach-list {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: var(--text-default, #bcbec4);
+    line-height: 1.7;
+}
+
+.ux3727-approach-list--pro li::marker {
+    color: #5fad65;
+}
+
+.ux3727-approach-list--con li::marker {
+    color: #e8795c;
+}
+
+/* ── Two windows vs one window — text comparison page ── */
+.ux3727-text-page {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 640px;
+}
+
+.ux3727-text-approach {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ux3727-text-approach-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-default, #bcbec4);
+    margin: 0;
+}
+
+.ux3727-text-approach-summary {
+    font-size: 13px;
+    color: var(--text-default, #bcbec4);
+    opacity: 0.85;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* ── Two windows stacked layout ── */
+.ux3727-two-windows-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+    padding: 12px 0;
+}
+
+.ux3727-two-windows-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Part II — External changes banner (Figma-matched inline style)
+   Replaced by kit Banner component — see .ux3727-ext-banner-wrap
+   ───────────────────────────────────────────────────────── */
+
+/* Reloaded confirmation hint in the prototype controls */
+.ux3727-external-reloaded {
+    font-size: 13px;
+    padding: 3px 8px;
+    background: rgba(95, 173, 101, 0.12);
+    border-radius: 4px;
+    color: #5fad65;
+}
+
+/* ─────────────────────────────────────────────────────────
+   DialKit context overrides
+   Applied when UX3727 pages render inside .dt-ide-content.
+   ───────────────────────────────────────────────────────── */
+
+/* Dialog wrapper and NM overlay fill the IDE area height */
+.dt-ide-content .ux3727-dialog-wrapper,
+.dt-ide-content .ux3727-nm-overlay-root {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Section headings and description text are shown in the right panel */
+.dt-ide-content .section-heading,
+.dt-ide-content .section-description,
+.dt-ide-content .ux3727-controls {
+    display: none;
+}
+
+/* Section 1 scenario rail: DemoPlayer moved to right panel */
+.dt-ide-content .ux3727-section1-scenario-rail {
+    display: none;
+}
+
+/* Section 1 flow layout: only the IDE area remains */
+.dt-ide-content .ux3727-section1-flow {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.dt-ide-content .ux3727-section1-ide {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+/* figma-shell: override the old calc(100vh - 260px) which subtracted space
+   for the scenario rail that is now in the right panel */
+.dt-ide-content .ux3727-figma-shell {
+    height: 100%;
+    max-height: none;
+}
+
+.dt-ide-content .ux3727-figma-shell .main-window {
+    height: 100%;
+}
+
+/* Approach toggle and info: visible in IDE area for two-vs-one page */
+.dt-ide-content .ux3727-approach-toggle,
+.dt-ide-content .ux3727-approach-info {
+    display: flex;
+}
+.dt-ide-content .ux3727-approach-info {
+    display: block;
+}
+
+/* ─────────────────────────────────────────────────────────
+   Part III — Always-on-top scene
+   ───────────────────────────────────────────────────────── */
+
+/* Outer wrapper — fills the DialKit IDE content area */
+.ux3727-aot-scene {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    height: 100%;
+}
+
+/* Make scene fill the dt-ide-content flex column */
+.dt-ide-content .ux3727-aot-scene {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Stage — flex-fills the scene; clips floating dialog */
+.ux3727-aot-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* IDE layer — fills stage entirely, z-index base */
+.ux3727-aot-ide-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    cursor: pointer; /* hint: clicking this window activates it */
+}
+
+.ux3727-aot-ide-layer .main-window {
+    height: 100%;
+}
+
+/* IDE is in the background; Settings has focus */
+.ux3727-aot-ide-layer--inactive {
+    cursor: pointer;
+}
+
+/* De-emphasize IDE chrome when Settings has focus — matches .ux3727-figma-shell--settings-open behavior */
+.ux3727-aot-ide-layer--inactive .main-window {
+    opacity: 0.9;
+    filter: saturate(0.88);
+    transition: opacity 0.15s ease, filter 0.15s ease;
+}
+
+/* Transparent overlay placed on top of MainWindow internals when IDE is inactive.
+   Captures clicks that would otherwise be eaten by MainWindow's own stopPropagation. */
+.ux3727-aot-ide-click-capture {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    cursor: pointer;
+}
+
+
+/* Floating dialog layer — positioned over the stage */
+.ux3727-aot-dialog-layer {
+    position: absolute;
+    right: 20px;
+    top: 28px;
+    transition: opacity 0.2s ease, filter 0.2s ease;
+    cursor: default;
+}
+
+/* Inactive dialog state is now handled by the kit — see Dialog.css `.dialog--inactive` */
+
+/* ── Segmented control project switcher in tree column ── */
+.ux3727-tree-segmented-switcher {
+    padding: 10px 12px 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.ux3727-tree-segmented-switcher .ux3727-segmented-switcher {
+    width: 100%;
+}
+
+/* Stretch each segment to fill available width equally */
+.ux3727-tree-segmented-switcher .segmented-button {
+    flex: 1;
+    min-width: 0;
+    padding: 4px 6px;
+}
+
+/* Truncate long project names */
+.ux3727-tree-segmented-switcher .segmented-button-content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    display: block;
+}
+
+/* Instruction text in right panel */
+.ux3727-aot-right-hint {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-default, #bcbec4);
+    opacity: 0.8;
+    margin: 0 0 4px;
+}
+
+/* ── IDE Flow page ── */
+
+
+
+/* External changes banner wrap — kit Banner in the right content panel */
+.ux3727-ext-banner-wrap {
+    margin-bottom: 0;
+}
+
+
+/* Pin button active state (prototype-only) */
+.settings-nav-button--active {
+    color: var(--icon-active, var(--text-default));
+}
